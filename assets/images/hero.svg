@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-labelledby="t">
+  <title id="t">An older woman and a younger caregiver sitting at a kitchen table with mugs, holding hands</title>
+  <!-- soft background shape -->
+  <path d="M60 300 C20 220 40 110 140 70 C230 35 340 40 410 100 C470 150 470 250 420 300 Z" fill="#E6ECDD"/>
+  <!-- window -->
+  <rect x="300" y="62" width="110" height="100" rx="10" fill="#FFF8EE" stroke="#A9B89A" stroke-width="6"/>
+  <line x1="355" y1="62" x2="355" y2="162" stroke="#A9B89A" stroke-width="5"/>
+  <line x1="300" y1="112" x2="410" y2="112" stroke="#A9B89A" stroke-width="5"/>
+  <circle cx="385" cy="88" r="12" fill="#FFD9B8"/>
+  <!-- plant -->
+  <path d="M95 150 C80 120 90 100 104 92 C108 112 106 132 95 150 Z" fill="#7E9468"/>
+  <path d="M98 150 C112 126 130 120 142 122 C134 140 118 150 98 150 Z" fill="#A9B89A"/>
+  <path d="M96 150 C78 136 62 136 54 140 C66 152 82 156 96 150 Z" fill="#A9B89A"/>
+  <path d="M80 150 h34 l-6 34 h-22 Z" fill="#D9895F"/>
+  <!-- older woman (left) -->
+  <path d="M120 300 C118 240 130 205 172 200 C214 205 226 240 224 300 Z" fill="#7E9468"/>
+  <circle cx="172" cy="160" r="34" fill="#C98E6B"/>
+  <path d="M136 160 C132 120 166 106 188 116 C210 122 214 146 208 160 C204 140 186 132 172 134 C152 136 142 148 136 160 Z" fill="#D8D3CB"/>
+  <circle cx="140" cy="164" r="10" fill="#D8D3CB"/>
+  <path d="M160 170 q5 4 10 0" stroke="#292929" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="161" cy="156" r="3" fill="#292929"/>
+  <circle cx="183" cy="156" r="3" fill="#292929"/>
+  <path d="M164 176 q8 7 16 0" stroke="#7A3E2B" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- younger caregiver (right) -->
+  <path d="M258 300 C256 240 268 205 310 200 C352 205 364 240 362 300 Z" fill="#35451B"/>
+  <circle cx="310" cy="160" r="33" fill="#8D5B3E"/>
+  <path d="M276 156 C274 122 300 108 322 114 C344 120 348 142 344 152 C336 136 316 130 296 138 C286 142 280 148 276 156 Z" fill="#2E2420"/>
+  <circle cx="299" cy="158" r="3" fill="#292929"/>
+  <circle cx="321" cy="158" r="3" fill="#292929"/>
+  <path d="M302 174 q8 7 16 0" stroke="#3B1F14" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- table -->
+  <rect x="70" y="262" width="340" height="18" rx="9" fill="#8A6A4F"/>
+  <rect x="96" y="280" width="14" height="50" rx="5" fill="#8A6A4F"/>
+  <rect x="370" y="280" width="14" height="50" rx="5" fill="#8A6A4F"/>
+  <!-- mugs -->
+  <rect x="118" y="230" width="30" height="32" rx="6" fill="#FFF8EE" stroke="#35451B" stroke-width="3"/>
+  <path d="M148 238 q12 2 0 16" stroke="#35451B" stroke-width="3" fill="none"/>
+  <path d="M126 222 q-4 -8 2 -14 M136 222 q-4 -8 2 -14" stroke="#A9B89A" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <rect x="332" y="230" width="30" height="32" rx="6" fill="#FFD9B8" stroke="#35451B" stroke-width="3"/>
+  <path d="M332 238 q-12 2 0 16" stroke="#35451B" stroke-width="3" fill="none"/>
+  <!-- held hands -->
+  <path d="M196 256 C214 244 232 244 240 252" stroke="#7E9468" stroke-width="20" fill="none" stroke-linecap="round"/>
+  <path d="M284 256 C266 244 250 244 242 252" stroke="#35451B" stroke-width="20" fill="none" stroke-linecap="round"/>
+  <ellipse cx="236" cy="252" rx="16" ry="11" fill="#C98E6B"/>
+  <ellipse cx="248" cy="250" rx="15" ry="10" fill="#8D5B3E"/>
+  <!-- little heart -->
+  <path d="M240 214 c-6 -10 -20 -4 -14 6 l14 12 l14 -12 c6 -10 -8 -16 -14 -6 Z" fill="#F2A07B"/>
+</svg>

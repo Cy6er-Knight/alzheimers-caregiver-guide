@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alzheimer's Caregiver Starter Guide</title>
+  <meta name="description" content="Simple guidance for people caring for a loved one with Alzheimer's for the first time. A student-made AP Psychology project.">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============ Top bar + navigation ============ -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#home">
+        <img src="assets/images/favicon.svg" alt="" width="40" height="40">
+        <span>Caregiver Starter Guide</span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#learn">Getting Started</a></li>
+          <li><a href="#situations">Common Situations</a></li>
+          <li><a href="#brochure">Brochure</a></li>
+          <li><a href="#resources">Resources</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ Home ============ -->
+    <section id="home" class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-text">
+          <h1>Alzheimer's Caregiver Starter Guide</h1>
+          <p class="subtitle">Simple guidance for people caring for a loved one with Alzheimer's for the first time.</p>
+          <p>Caring for someone with Alzheimer's can be confusing, especially when you're just getting started. This guide helps you understand common situations, learn how to respond, and find helpful resources.</p>
+          <p class="handwritten"><span>It's okay if you don't know where to start. That's what this is for.</span></p>
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="#learn">Start Learning</a>
+            <a class="btn btn-secondary" href="#situations">Find Help for a Situation</a>
+            <a class="btn btn-outline" href="brochure/caregiver-guide.pdf" download>Download Caregiver Brochure</a>
+          </div>
+        </div>
+        <img class="hero-art" src="assets/images/hero.svg" alt="An older woman and a younger caregiver sitting at a kitchen table with mugs, holding hands" width="480" height="360">
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title">How It Works</h2>
+        <ol class="how-steps">
+          <li>
+            <span class="how-num" aria-hidden="true">1</span>
+            <h3>Choose a situation</h3>
+            <p>Select something you're experiencing while caring for your loved one.</p>
+          </li>
+          <li>
+            <span class="how-num" aria-hidden="true">2</span>
+            <h3>Follow the guide</h3>
+            <p>Read three simple steps explaining what you can do.</p>
+          </li>
+          <li>
+            <span class="how-num" aria-hidden="true">3</span>
+            <h3>Save or print</h3>
+            <p>Download the brochure or print the guide for future reference.</p>
+          </li>
+        </ol>
+        <aside class="sticky-note">
+          <p><strong>A note from us:</strong> Nobody gets this perfect. Bad days happen, to them and to you. If you're here trying to learn, you're already doing something good.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ Beginner tutorial ============ -->
+    <section id="learn" class="section" aria-labelledby="learn-title">
+      <div class="wrap">
+        <h2 id="learn-title">Getting Started With Alzheimer's Caregiving</h2>
+        <p class="section-intro">Five short lessons. Go at your own pace. You can always come back.</p>
+
+        <div class="tutorial card" id="tutorial">
+          <div class="progress-row">
+            <p class="progress-text" id="lessonProgress" aria-live="polite">Lesson 1 of 5</p>
+            <div class="progress-bar" aria-hidden="true"><span id="lessonBar"></span></div>
+          </div>
+          <!-- script.js fills this in from the LESSONS list -->
+          <div id="lessonBody"></div>
+          <div class="tutorial-buttons">
+            <button class="btn btn-outline" type="button" id="lessonBack">&larr; Back</button>
+            <button class="btn btn-primary" type="button" id="lessonNext">Next &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Situations (main feature) ============ -->
+    <section id="situations" class="section section-tint" aria-labelledby="sit-title">
+      <div class="wrap">
+        <h2 id="sit-title">What Are You Dealing With Today?</h2>
+        <p class="section-intro">Choose a situation to see simple steps that may help.</p>
+
+        <div class="emergency" role="note">
+          <img src="assets/images/phone.svg" alt="" width="44" height="44">
+          <p><strong>If anyone is in immediate danger, call 911.</strong> Tell them the person has dementia. For non-emergency help any time, call the Alzheimer's Association 24/7 Helpline at <a href="tel:18002723900">800-272-3900</a>.</p>
+        </div>
+
+        <fieldset class="experience">
+          <legend>How much caregiving experience do you have?</legend>
+          <label class="choice">
+            <input type="radio" name="experience" value="new" checked>
+            <span>I'm new to caregiving.</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="experience" value="some">
+            <span>I have some experience.</span>
+          </label>
+          <p class="experience-note" id="experienceNote" aria-live="polite">Showing the full explanations with examples.</p>
+        </fieldset>
+
+        <!-- Card grid (script.js builds the cards) -->
+        <div id="situationList">
+          <ul class="situation-grid" id="situationGrid"></ul>
+        </div>
+
+        <!-- One guide at a time shows here -->
+        <article class="guide card" id="guideView" hidden tabindex="-1" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <!-- ============ Ask other caregivers ============ -->
+    <section id="ask" class="section" aria-labelledby="ask-title">
+      <div class="wrap ask">
+        <img src="assets/images/people.svg" alt="" width="120" height="120">
+        <div>
+          <h2 id="ask-title">Ask Other Caregivers</h2>
+          <p>Sometimes it helps to hear from people who have been through similar experiences.</p>
+          <p>ALZConnected is a free online community run by the Alzheimer's Association. Caregivers there share what worked for them, ask questions, and support each other. You don't need an account on our site to use it.</p>
+          <p class="small-print">Advice from other caregivers can be really helpful, but it is not a substitute for medical guidance. For medical questions, talk to a doctor.</p>
+          <a class="btn btn-primary" href="https://alzconnected.org/" target="_blank" rel="noopener">Visit the ALZConnected Community <span class="visually-hidden">(opens in a new tab)</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Brochure ============ -->
+    <section id="brochure" class="section section-tint" aria-labelledby="bro-title">
+      <div class="wrap brochure">
+        <div>
+          <h2 id="bro-title">Take It With You</h2>
+          <p>Not everyone has the internet handy when things get hard. Our brochure, <em>A Beginner's Guide to Alzheimer's Caregiving</em>, has the most important stuff from this website on one sheet of paper.</p>
+          <ul class="checks">
+            <li>Common signs and what Alzheimer's is</li>
+            <li>What to do when questions repeat</li>
+            <li>How to respond to confusion</li>
+            <li>Everyday tips and where to get support</li>
+          </ul>
+          <div class="button-row">
+            <a class="btn btn-primary" href="brochure/caregiver-guide.pdf" download>Download Brochure (PDF)</a>
+            <button class="btn btn-outline" type="button" id="printBrochure">Print Brochure</button>
+          </div>
+          <p class="small-print">Printing tip: print double-sided on US Letter paper, landscape, and choose "flip on short edge." Then fold it into thirds with the cover on the front.</p>
+        </div>
+        <img class="brochure-preview" src="assets/images/brochure-preview.png" alt="Preview of the outside of the brochure: the helpline on the back panel and the cover, titled A Beginner's Guide to Alzheimer's Caregiving" width="560" height="433">
+      </div>
+    </section>
+
+    <!-- ============ Resources ============ -->
+    <section id="resources" class="section" aria-labelledby="res-title">
+      <div class="wrap">
+        <h2 id="res-title">Additional Caregiver Resources</h2>
+        <p class="section-intro">We kept this list short on purpose. These are trusted places to start.</p>
+
+        <h3 class="res-group">Professional information and planning</h3>
+        <ul class="resource-grid">
+          <li class="resource card">
+            <h4>Alzheimer's Association</h4>
+            <p>Education, support, and caregiving resources, plus a free 24/7 Helpline: <a href="tel:18002723900">800-272-3900</a>.</p>
+            <a href="https://www.alz.org/" target="_blank" rel="noopener">Visit alz.org <span class="visually-hidden">(opens in a new tab)</span></a>
+          </li>
+          <li class="resource card">
+            <h4>Alzheimers.gov</h4>
+            <p>Government information for people living with dementia and their caregivers.</p>
+            <a href="https://www.alzheimers.gov/" target="_blank" rel="noopener">Visit alzheimers.gov <span class="visually-hidden">(opens in a new tab)</span></a>
+          </li>
+          <li class="resource card">
+            <h4>ALZNavigator</h4>
+            <p>Answer a few questions and it builds a custom action plan with local resources.</p>
+            <a href="https://www.alz.org/help-support/resources/alznavigator" target="_blank" rel="noopener">Open ALZNavigator <span class="visually-hidden">(opens in a new tab)</span></a>
+          </li>
+        </ul>
+
+        <h3 class="res-group">Peer support</h3>
+        <ul class="resource-grid">
+          <li class="resource card peer">
+            <h4>ALZConnected</h4>
+            <p>An online community where caregivers connect with others who have similar experiences. Helpful, but not medical advice.</p>
+            <a href="https://alzconnected.org/" target="_blank" rel="noopener">Visit ALZConnected <span class="visually-hidden">(opens in a new tab)</span></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ Psychology ============ -->
+    <section id="psych" class="section section-tint" aria-labelledby="psych-title">
+      <div class="wrap">
+        <h2 id="psych-title">The Psychology Behind Our Design</h2>
+        <div class="psych-grid">
+          <div class="card">
+            <h3>Recognition</h3>
+            <p>It's easier to recognize something than to recall it from scratch. So instead of making you figure out what to search for, we show you a list of situations. Picking "Repeated Questions" is a lot easier than coming up with the right words when you're already stressed.</p>
+          </div>
+          <div class="card">
+            <h3>Chunking</h3>
+            <p>Our working memory can only hold a little at once. So everything here is broken into small chunks: five short lessons, and three steps per situation, instead of long walls of text. Less to process means it's easier to remember.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ About ============ -->
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="wrap about">
+        <h2 id="about-title">About Our Project</h2>
+        <p>This website was created as an AP Psychology innovation project to make basic Alzheimer's caregiving information easier to find and understand.</p>
+        <p>Our challenge: <em>How might we help first-time Alzheimer's caregivers find clear answers to everyday caregiving questions, even when they cannot access the internet?</em> Our answer was this site plus a printable brochure.</p>
+        <p>We're <strong>Abdur, Shaurya, Rohan, Brooklyn, and Christian</strong>. Our project was informed by guest speakers, caregiver case studies, student interviews, and research into existing caregiving resources.</p>
+        <p class="small-print">This is a student-created educational prototype. It has not been reviewed by doctors or other medical professionals. The information comes from the trusted sources listed below.</p>
+
+        <details class="sources">
+          <summary>Sources we used (last reviewed December 2026)</summary>
+          <ul>
+            <li><a href="https://www.alz.org/alzheimers-dementia/what-is-alzheimers" target="_blank" rel="noopener">Alzheimer's Association: What Is Alzheimer's?</a></li>
+            <li><a href="https://www.alz.org/help-support/caregiving/stages-behaviors/repetition" target="_blank" rel="noopener">Alzheimer's Association: Repetition</a></li>
+            <li><a href="https://www.alz.org/help-support/caregiving/stages-behaviors/memory-loss-confusion" target="_blank" rel="noopener">Alzheimer's Association: Memory Loss and Confusion</a></li>
+            <li><a href="https://www.alz.org/help-support/caregiving/stages-behaviors/aggression-and-anger" target="_blank" rel="noopener">Alzheimer's Association: Aggression and Anger</a></li>
+            <li><a href="https://www.alz.org/help-support/caregiving/daily-care/communications" target="_blank" rel="noopener">Alzheimer's Association: Communication</a></li>
+            <li><a href="https://www.alz.org/help-support/caregiving/daily-care/daily-care-plan" target="_blank" rel="noopener">Alzheimer's Association: Daily Care Plan</a></li>
+            <li><a href="https://www.alz.org/help-support/caregiving/caregiver-health/caregiver-stress" target="_blank" rel="noopener">Alzheimer's Association: Caregiver Stress</a></li>
+            <li><a href="https://www.alz.org/help-support/resources/helpline" target="_blank" rel="noopener">Alzheimer's Association: 24/7 Helpline</a></li>
+            <li><a href="https://www.cdc.gov/alzheimers-dementia/about/alzheimers.html" target="_blank" rel="noopener">CDC: About Alzheimer's Disease</a></li>
+            <li><a href="https://health.clevelandclinic.org/delirium-vs-dementia" target="_blank" rel="noopener">Cleveland Clinic: Delirium vs. Dementia</a></li>
+            <li><a href="https://www.alzheimers.gov/" target="_blank" rel="noopener">Alzheimers.gov</a></li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>Educational information only.</strong> This website does not replace professional medical advice. In an emergency, call 911.</p>
+      <p>Made with care by Abdur, Shaurya, Rohan, Brooklyn &amp; Christian for AP Psychology, 2026.</p>
+      <p><a href="#home">Back to top &uarr;</a></p>
+    </div>
+  </footer>
+
+  <!-- Only shows up on paper when you print a guide -->
+  <div class="print-only print-footer">
+    <p>From the Alzheimer's Caregiver Starter Guide (student AP Psychology project). Educational information only, not medical advice. Emergency: 911. Alzheimer's Association 24/7 Helpline: 800-272-3900.</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

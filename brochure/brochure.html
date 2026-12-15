@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>A Beginner's Guide to Alzheimer's Caregiving (brochure source)</title>
+<!--
+  This is the SOURCE for caregiver-guide.pdf.
+  Edit the words here, then run:  node brochure/make-pdf.js
+  (see README.md). The website itself only uses the finished PDF.
+
+  Tri-fold layout, US Letter, landscape, printed double-sided:
+    Page 1 (outside): [ inside flap | back cover | front cover ]
+    Page 2 (inside):  [ panel 3     | panel 4    | panel 5     ]
+  The flap that folds in is a little narrower so it tucks in neatly.
+-->
+<style>
+  @page { size: 11in 8.5in; margin: 0; }
+  :root {
+    --olive: #35451B; --sage: #A9B89A; --cream: #FFF8EE; --peach: #FFD9B8;
+    --text: #292929; --light-sage: #EEF2E8; --warn: #B4552E;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: Verdana, "DejaVu Sans", Arial, sans-serif;
+    font-size: 10.4pt;
+    line-height: 1.42;
+    color: var(--text);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 11in; height: 8.5in;
+    display: flex;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  .panel {
+    height: 8.5in;
+    padding: 0.38in 0.36in 0.34in;
+    background: var(--cream);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .w-full { width: 3.6875in; }
+  .w-flap { width: 3.625in; }
+
+  h1, h2, h3 { font-family: Georgia, "DejaVu Serif", serif; color: var(--olive); margin: 0; line-height: 1.2; }
+  h2 { font-size: 16pt; margin-bottom: 8pt; }
+  h3 { font-size: 11pt; margin: 10pt 0 4pt; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 15pt; }
+  li { margin-bottom: 3pt; }
+
+  .head { display: flex; align-items: center; gap: 9pt; margin-bottom: 8pt; }
+  .head img { width: 34pt; height: 34pt; flex-shrink: 0; }
+  .head h2 { margin: 0; }
+
+  .note { font-size: 8.6pt; color: #444; }
+  .box { background: #fff; border-radius: 8pt; padding: 8pt 10pt; margin-bottom: 8pt; }
+  .warn { background: #FFF0E4; border-left: 4pt solid var(--warn); border-radius: 4pt; padding: 7pt 9pt; font-size: 9pt; }
+  .warn p:last-child { margin: 0; }
+  .convo { background: #fff; border-radius: 8pt; padding: 8pt 10pt; margin: 6pt 0 8pt; }
+  .convo p { margin: 0 0 4pt; }
+  .convo p:last-child { margin: 0; }
+  .who { font-weight: bold; color: var(--olive); }
+
+  /* numbered steps */
+  .steps { list-style: none; padding: 0; counter-reset: s; }
+  .steps li { counter-increment: s; position: relative; padding-left: 24pt; margin-bottom: 9pt; min-height: 17pt; }
+  .steps li::before {
+    content: counter(s); position: absolute; left: 0; top: 0;
+    width: 17pt; height: 17pt; border-radius: 50%;
+    background: var(--olive); color: #fff; font-weight: bold; font-size: 9pt;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .steps b { color: var(--olive); }
+
+  /* COVER */
+  .cover { background: var(--olive); color: #fff; justify-content: space-between; }
+  .cover h1 { color: #fff; font-size: 23pt; line-height: 1.15; }
+  .cover .sub { font-family: Georgia, "DejaVu Serif", serif; font-style: italic; font-size: 11.5pt; color: var(--peach); margin-top: 10pt; }
+  .cover .art { background: var(--cream); border-radius: 14pt; padding: 8pt; }
+  .cover .art img { width: 100%; display: block; }
+  .cover .by { font-size: 8.4pt; color: #E9EDE3; }
+  .cover .by b { color: #fff; }
+  .tag { display: inline-block; background: var(--peach); color: var(--olive); font-weight: bold; font-size: 8pt; padding: 3pt 8pt; border-radius: 99pt; margin-bottom: 10pt; letter-spacing: 0.02em; }
+
+  /* BACK */
+  .back { background: var(--light-sage); }
+  .helpline { background: var(--olive); color: #fff; border-radius: 10pt; padding: 10pt 12pt; margin-bottom: 9pt; text-align: center; }
+  .helpline .num { font-family: Georgia, "DejaVu Serif", serif; font-size: 20pt; font-weight: bold; color: var(--peach); display: block; margin: 2pt 0; }
+  .helpline small { font-size: 8.4pt; color: #E9EDE3; }
+  .res { margin-bottom: 7pt; }
+  .res b { color: var(--olive); display: block; }
+  .res span { font-size: 9.6pt; }
+  .emergency { border: 1.5pt solid var(--warn); border-radius: 8pt; padding: 6pt 9pt; font-size: 9pt; margin-bottom: 8pt; background: #fff; }
+  .fine { margin-top: auto; font-size: 7.6pt; color: #4A4A4A; border-top: 1pt solid #C9D2BE; padding-top: 6pt; }
+  .fine p { margin: 0 0 3pt; }
+
+  /* DAILY HABITS */
+  .habits { list-style: none; padding: 0; margin: 0; }
+  .habits li { display: flex; gap: 9pt; align-items: flex-start; background: #fff; border-radius: 8pt; padding: 7pt 9pt; margin-bottom: 6pt; }
+  .habits li img { width: 24pt; height: 24pt; flex-shrink: 0; }
+  .habits b { color: var(--olive); display: block; }
+  .sticky { background: #FFF1C9; padding: 8pt 10pt; border-radius: 3pt; transform: rotate(-1.2deg); margin-top: auto; font-size: 9pt; }
+
+  .flap { background: var(--cream); }
+  .signs { columns: 1; }
+  .divider-dots { height: 6pt; background: radial-gradient(circle, var(--sage) 1.6pt, transparent 1.8pt) 0 0 / 9pt 6pt repeat-x; margin: 6pt 0 10pt; }
+
+  /* little colored strip at the top of inside panels */
+  .strip { position: absolute; top: 0; left: 0; right: 0; height: 0.14in; background: var(--sage); }
+  .strip.peach { background: var(--peach); }
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1: OUTSIDE ================= -->
+<div class="page">
+
+  <!-- Inside flap (first thing you see after opening the cover) -->
+  <section class="panel w-flap flap">
+    <div class="head">
+      <img src="../assets/images/brain.svg" alt="">
+      <h2>What Is Alzheimer's Disease?</h2>
+    </div>
+    <p>Alzheimer's is a brain disease that slowly damages nerve cells in the brain. It affects <b>memory, thinking, and behavior</b>, and it's the most common cause of dementia.</p>
+    <p>It is <b>not</b> a normal part of aging, and it gets worse over time. There is no cure yet, but some treatments can help with symptoms.</p>
+    <div class="divider-dots"></div>
+    <h3>Common Signs May Include:</h3>
+    <ul class="signs">
+      <li>Repeated questions</li>
+      <li>Difficulty remembering recent events</li>
+      <li>Confusion about time or place</li>
+      <li>Trouble finding words</li>
+      <li>Difficulty completing familiar tasks</li>
+      <li>Changes in mood or behavior</li>
+    </ul>
+    <div class="box">
+      <p style="margin:0">Everyone is different, and symptoms vary from person to person. These signs <b>don't automatically mean</b> someone has Alzheimer's.</p>
+    </div>
+    <div class="warn" style="margin-top:auto">
+      <p><b>Worried about someone's memory?</b> Talk to a doctor. Only a medical professional can evaluate what's going on.</p>
+    </div>
+  </section>
+
+  <!-- Back cover -->
+  <section class="panel w-full back">
+    <div class="head">
+      <img src="../assets/images/people.svg" alt="">
+      <h2>You Don't Have to Do This Alone</h2>
+    </div>
+    <div class="helpline">
+      <small>Alzheimer's Association 24/7 Helpline</small>
+      <span class="num">800-272-3900</span>
+      <small>Free and confidential, day or night. Help in 200+ languages. TTY/relay: dial 711.</small>
+    </div>
+    <div class="res"><b>Alzheimer's Association &middot; alz.org</b><span>Education, caregiving tips, and local programs.</span></div>
+    <div class="res"><b>Alzheimers.gov</b><span>Government information for people living with dementia and their caregivers.</span></div>
+    <div class="res"><b>Caregiver support groups</b><span>In person or online. ALZConnected (alzconnected.org) is a free online community. Advice from other caregivers isn't medical advice.</span></div>
+    <div class="res"><b>Professional healthcare support</b><span>Their doctor is your best source for medical questions. Keep a list of changes you notice to bring to appointments.</span></div>
+    <div class="emergency"><b>In an emergency, call 911.</b> Tell them the person has dementia.</div>
+    <div class="fine">
+      <p><b>Educational information only. This brochure does not replace professional medical advice.</b></p>
+      <p>A student AP Psychology project by Abdur, Shaurya, Rohan, Brooklyn &amp; Christian. Not reviewed by medical professionals.</p>
+      <p>Sources: Alzheimer's Association (alz.org), Alzheimers.gov, CDC, Cleveland Clinic. Last reviewed December 2026.</p>
+    </div>
+  </section>
+
+  <!-- Front cover -->
+  <section class="panel w-full cover">
+    <div>
+      <span class="tag">FOR FIRST-TIME CAREGIVERS</span>
+      <h1>A Beginner's Guide to Alzheimer's Caregiving</h1>
+      <p class="sub">Simple reminders for caring for someone you love.</p>
+    </div>
+    <div class="art"><img src="../assets/images/hero.svg" alt="An older woman and a younger caregiver at a table, holding hands"></div>
+    <div>
+      <p style="font-family:Georgia,'DejaVu Serif',serif;font-size:11pt;margin-bottom:8pt">Understanding the signs.<br>Knowing how to respond.<br>Finding support.</p>
+      <p class="by">Made by <b>AP Psychology students</b> as part of the <i>Alzheimer's Caregiver Starter Guide</i> project.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ================= PAGE 2: INSIDE ================= -->
+<div class="page">
+
+  <!-- Panel 3 -->
+  <section class="panel w-full">
+    <div class="strip"></div>
+    <div class="head">
+      <img src="../assets/images/repeat.svg" alt="">
+      <h2>When Your Loved One Keeps Asking the Same Question</h2>
+    </div>
+    <p>Alzheimer's makes it hard to store new memories, so they may truly not remember asking. Often the question is really about a feeling, like worry or feeling unsure.</p>
+    <ol class="steps">
+      <li><b>Stay calm and listen.</b><br>Think about what might be worrying them.</li>
+      <li><b>Give a short, reassuring answer.</b><br>Answer kindly, like it's the first time. Your tone matters most.</li>
+      <li><b>Offer a reminder if helpful.</b><br>A note, whiteboard, clock, or calendar they can see.</li>
+    </ol>
+    <h3>Try something like this:</h3>
+    <div class="convo">
+      <p><span class="who">Them:</span> "When are we leaving?"</p>
+      <p><span class="who">You:</span> "We're leaving at two. I'll be going with you."</p>
+    </div>
+    <div class="box" style="margin-top:auto">
+      <p style="margin:0"><b>Try not to say</b> "I already told you!" They can't fix the memory, but they can still feel your frustration.</p>
+    </div>
+  </section>
+
+  <!-- Panel 4 -->
+  <section class="panel w-full">
+    <div class="strip peach"></div>
+    <div class="head">
+      <img src="../assets/images/confusion.svg" alt="">
+      <h2>When Your Loved One Seems Confused</h2>
+    </div>
+    <p>They may not know the day, think they're somewhere else, or ask to "go home" when they're already home.</p>
+    <h3>What helps:</h3>
+    <ul>
+      <li><b>Speak calmly</b> and keep it short.</li>
+      <li><b>Offer reassurance:</b> "You're safe here with me."</li>
+      <li><b>Use familiar things</b> like photos, a favorite blanket, or a familiar room.</li>
+      <li><b>Avoid arguing</b> about what's "right." Meet them where they are.</li>
+      <li><b>Check for safety concerns,</b> like stairs, a hot stove, or an open door.</li>
+    </ul>
+    <div class="convo">
+      <p><span class="who">Them:</span> "I need to go home now."</p>
+      <p><span class="who">You:</span> "You're safe here with me. Tell me about your home."</p>
+    </div>
+    <div class="warn" style="margin-top:auto">
+      <p><b>Sudden changes need medical attention.</b> Confusion or behavior that changes quickly, over hours or days, may be a different medical problem, like an infection or medication issue. Get medical help promptly. If someone is in danger, call 911.</p>
+    </div>
+  </section>
+
+  <!-- Panel 5 (folds in under the flap) -->
+  <section class="panel w-flap">
+    <div class="strip"></div>
+    <div class="head">
+      <img src="../assets/images/routine.svg" alt="">
+      <h2>Helpful Daily Habits</h2>
+    </div>
+    <ul class="habits">
+      <li><img src="../assets/images/routine.svg" alt=""><div><b>Maintain a familiar routine</b>Same times for waking up, meals, and bed.</div></li>
+      <li><img src="../assets/images/communicating.svg" alt=""><div><b>Communicate clearly</b>Short sentences, one question at a time.</div></li>
+      <li><img src="../assets/images/house.svg" alt=""><div><b>Encourage safe independence</b>Let them do what they still can.</div></li>
+      <li><img src="../assets/images/frustration.svg" alt=""><div><b>Reduce distractions</b>A loud TV or busy room can overwhelm.</div></li>
+      <li><img src="../assets/images/people.svg" alt=""><div><b>Ask for help when needed</b>Give family and friends specific tasks.</div></li>
+      <li><img src="../assets/images/stress.svg" alt=""><div><b>Take care of your own health</b>Sleep, eat, take breaks, see your doctor.</div></li>
+    </ul>
+    <div class="sticky">
+      <b>Remember:</b> You won't get it perfect, and that's okay. Bad days happen. You're learning, and that counts.
+    </div>
+  </section>
+</div>
+
+</body>
+</html>
